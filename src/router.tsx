@@ -12,6 +12,11 @@ export const createRouter = () => {
   })
 }
 
+// Create and export the router instance
+const router = createRouter()
+
+export const getRouter = () => router
+
 // Register the router instance for type safety
 declare module '@tanstack/react-router' {
   interface Register {

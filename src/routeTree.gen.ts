@@ -8,8 +8,6 @@
 // You should NOT make any changes in this file as it will be overwritten.
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
-import { createServerRootRoute } from '@tanstack/react-start/server'
-
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as LayoutRouteImport } from './routes/_layout'
 import { Route as LayoutIndexRouteImport } from './routes/_layout/index'
@@ -21,14 +19,6 @@ import { Route as LayoutExampleGuitarsIndexRouteImport } from './routes/_layout/
 import { Route as LayoutExampleGuitarsGuitarIdRouteImport } from './routes/_layout/example.guitars/$guitarId'
 import { Route as LayoutDemoStartServerFuncsRouteImport } from './routes/_layout/demo.start.server-funcs'
 import { Route as LayoutDemoStartApiRequestRouteImport } from './routes/_layout/demo.start.api-request'
-import { ServerRoute as ApiMcpServerRouteImport } from './routes/_api/mcp'
-import { ServerRoute as ApiApiSseServerRouteImport } from './routes/_api/api.sse'
-import { ServerRoute as ApiApiMessagesServerRouteImport } from './routes/_api/api.messages'
-import { ServerRoute as ApiApiMcpTodosServerRouteImport } from './routes/_api/api.mcp-todos'
-import { ServerRoute as ApiApiDemoNamesServerRouteImport } from './routes/_api/api.demo-names'
-import { ServerRoute as ApiApiDemoChatServerRouteImport } from './routes/_api/api.demo-chat'
-
-const rootServerRouteImport = createServerRootRoute()
 
 const LayoutRoute = LayoutRouteImport.update({
   id: '/_layout',
@@ -83,47 +73,17 @@ const LayoutDemoStartApiRequestRoute =
     path: '/demo/start/api-request',
     getParentRoute: () => LayoutRoute,
   } as any)
-const ApiMcpServerRoute = ApiMcpServerRouteImport.update({
-  id: '/_api/mcp',
-  path: '/mcp',
-  getParentRoute: () => rootServerRouteImport,
-} as any)
-const ApiApiSseServerRoute = ApiApiSseServerRouteImport.update({
-  id: '/_api/api/sse',
-  path: '/api/sse',
-  getParentRoute: () => rootServerRouteImport,
-} as any)
-const ApiApiMessagesServerRoute = ApiApiMessagesServerRouteImport.update({
-  id: '/_api/api/messages',
-  path: '/api/messages',
-  getParentRoute: () => rootServerRouteImport,
-} as any)
-const ApiApiMcpTodosServerRoute = ApiApiMcpTodosServerRouteImport.update({
-  id: '/_api/api/mcp-todos',
-  path: '/api/mcp-todos',
-  getParentRoute: () => rootServerRouteImport,
-} as any)
-const ApiApiDemoNamesServerRoute = ApiApiDemoNamesServerRouteImport.update({
-  id: '/_api/api/demo-names',
-  path: '/api/demo-names',
-  getParentRoute: () => rootServerRouteImport,
-} as any)
-const ApiApiDemoChatServerRoute = ApiApiDemoChatServerRouteImport.update({
-  id: '/_api/api/demo-chat',
-  path: '/api/demo-chat',
-  getParentRoute: () => rootServerRouteImport,
-} as any)
 
 export interface FileRoutesByFullPath {
-  '/iframe-guitar/$guitarId': typeof IframeGuitarGuitarIdRoute
   '/': typeof LayoutIndexRoute
+  '/iframe-guitar/$guitarId': typeof IframeGuitarGuitarIdRoute
   '/demo/mcp-todos': typeof LayoutDemoMcpTodosRoute
   '/demo/store': typeof LayoutDemoStoreRoute
   '/example/chat': typeof LayoutExampleChatRoute
   '/demo/start/api-request': typeof LayoutDemoStartApiRequestRoute
   '/demo/start/server-funcs': typeof LayoutDemoStartServerFuncsRoute
   '/example/guitars/$guitarId': typeof LayoutExampleGuitarsGuitarIdRoute
-  '/example/guitars': typeof LayoutExampleGuitarsIndexRoute
+  '/example/guitars/': typeof LayoutExampleGuitarsIndexRoute
 }
 export interface FileRoutesByTo {
   '/iframe-guitar/$guitarId': typeof IframeGuitarGuitarIdRoute
@@ -152,15 +112,15 @@ export interface FileRoutesById {
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
-    | '/iframe-guitar/$guitarId'
     | '/'
+    | '/iframe-guitar/$guitarId'
     | '/demo/mcp-todos'
     | '/demo/store'
     | '/example/chat'
     | '/demo/start/api-request'
     | '/demo/start/server-funcs'
     | '/example/guitars/$guitarId'
-    | '/example/guitars'
+    | '/example/guitars/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/iframe-guitar/$guitarId'
@@ -190,73 +150,13 @@ export interface RootRouteChildren {
   LayoutRoute: typeof LayoutRouteWithChildren
   IframeGuitarGuitarIdRoute: typeof IframeGuitarGuitarIdRoute
 }
-export interface FileServerRoutesByFullPath {
-  '/mcp': typeof ApiMcpServerRoute
-  '/api/demo-chat': typeof ApiApiDemoChatServerRoute
-  '/api/demo-names': typeof ApiApiDemoNamesServerRoute
-  '/api/mcp-todos': typeof ApiApiMcpTodosServerRoute
-  '/api/messages': typeof ApiApiMessagesServerRoute
-  '/api/sse': typeof ApiApiSseServerRoute
-}
-export interface FileServerRoutesByTo {
-  '/mcp': typeof ApiMcpServerRoute
-  '/api/demo-chat': typeof ApiApiDemoChatServerRoute
-  '/api/demo-names': typeof ApiApiDemoNamesServerRoute
-  '/api/mcp-todos': typeof ApiApiMcpTodosServerRoute
-  '/api/messages': typeof ApiApiMessagesServerRoute
-  '/api/sse': typeof ApiApiSseServerRoute
-}
-export interface FileServerRoutesById {
-  __root__: typeof rootServerRouteImport
-  '/_api/mcp': typeof ApiMcpServerRoute
-  '/_api/api/demo-chat': typeof ApiApiDemoChatServerRoute
-  '/_api/api/demo-names': typeof ApiApiDemoNamesServerRoute
-  '/_api/api/mcp-todos': typeof ApiApiMcpTodosServerRoute
-  '/_api/api/messages': typeof ApiApiMessagesServerRoute
-  '/_api/api/sse': typeof ApiApiSseServerRoute
-}
-export interface FileServerRouteTypes {
-  fileServerRoutesByFullPath: FileServerRoutesByFullPath
-  fullPaths:
-    | '/mcp'
-    | '/api/demo-chat'
-    | '/api/demo-names'
-    | '/api/mcp-todos'
-    | '/api/messages'
-    | '/api/sse'
-  fileServerRoutesByTo: FileServerRoutesByTo
-  to:
-    | '/mcp'
-    | '/api/demo-chat'
-    | '/api/demo-names'
-    | '/api/mcp-todos'
-    | '/api/messages'
-    | '/api/sse'
-  id:
-    | '__root__'
-    | '/_api/mcp'
-    | '/_api/api/demo-chat'
-    | '/_api/api/demo-names'
-    | '/_api/api/mcp-todos'
-    | '/_api/api/messages'
-    | '/_api/api/sse'
-  fileServerRoutesById: FileServerRoutesById
-}
-export interface RootServerRouteChildren {
-  ApiMcpServerRoute: typeof ApiMcpServerRoute
-  ApiApiDemoChatServerRoute: typeof ApiApiDemoChatServerRoute
-  ApiApiDemoNamesServerRoute: typeof ApiApiDemoNamesServerRoute
-  ApiApiMcpTodosServerRoute: typeof ApiApiMcpTodosServerRoute
-  ApiApiMessagesServerRoute: typeof ApiApiMessagesServerRoute
-  ApiApiSseServerRoute: typeof ApiApiSseServerRoute
-}
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
     '/_layout': {
       id: '/_layout'
       path: ''
-      fullPath: ''
+      fullPath: '/'
       preLoaderRoute: typeof LayoutRouteImport
       parentRoute: typeof rootRouteImport
     }
@@ -298,7 +198,7 @@ declare module '@tanstack/react-router' {
     '/_layout/example/guitars/': {
       id: '/_layout/example/guitars/'
       path: '/example/guitars'
-      fullPath: '/example/guitars'
+      fullPath: '/example/guitars/'
       preLoaderRoute: typeof LayoutExampleGuitarsIndexRouteImport
       parentRoute: typeof LayoutRoute
     }
@@ -322,52 +222,6 @@ declare module '@tanstack/react-router' {
       fullPath: '/demo/start/api-request'
       preLoaderRoute: typeof LayoutDemoStartApiRequestRouteImport
       parentRoute: typeof LayoutRoute
-    }
-  }
-}
-declare module '@tanstack/react-start/server' {
-  interface ServerFileRoutesByPath {
-    '/_api/mcp': {
-      id: '/_api/mcp'
-      path: '/mcp'
-      fullPath: '/mcp'
-      preLoaderRoute: typeof ApiMcpServerRouteImport
-      parentRoute: typeof rootServerRouteImport
-    }
-    '/_api/api/sse': {
-      id: '/_api/api/sse'
-      path: '/api/sse'
-      fullPath: '/api/sse'
-      preLoaderRoute: typeof ApiApiSseServerRouteImport
-      parentRoute: typeof rootServerRouteImport
-    }
-    '/_api/api/messages': {
-      id: '/_api/api/messages'
-      path: '/api/messages'
-      fullPath: '/api/messages'
-      preLoaderRoute: typeof ApiApiMessagesServerRouteImport
-      parentRoute: typeof rootServerRouteImport
-    }
-    '/_api/api/mcp-todos': {
-      id: '/_api/api/mcp-todos'
-      path: '/api/mcp-todos'
-      fullPath: '/api/mcp-todos'
-      preLoaderRoute: typeof ApiApiMcpTodosServerRouteImport
-      parentRoute: typeof rootServerRouteImport
-    }
-    '/_api/api/demo-names': {
-      id: '/_api/api/demo-names'
-      path: '/api/demo-names'
-      fullPath: '/api/demo-names'
-      preLoaderRoute: typeof ApiApiDemoNamesServerRouteImport
-      parentRoute: typeof rootServerRouteImport
-    }
-    '/_api/api/demo-chat': {
-      id: '/_api/api/demo-chat'
-      path: '/api/demo-chat'
-      fullPath: '/api/demo-chat'
-      preLoaderRoute: typeof ApiApiDemoChatServerRouteImport
-      parentRoute: typeof rootServerRouteImport
     }
   }
 }
@@ -404,14 +258,12 @@ const rootRouteChildren: RootRouteChildren = {
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
-const rootServerRouteChildren: RootServerRouteChildren = {
-  ApiMcpServerRoute: ApiMcpServerRoute,
-  ApiApiDemoChatServerRoute: ApiApiDemoChatServerRoute,
-  ApiApiDemoNamesServerRoute: ApiApiDemoNamesServerRoute,
-  ApiApiMcpTodosServerRoute: ApiApiMcpTodosServerRoute,
-  ApiApiMessagesServerRoute: ApiApiMessagesServerRoute,
-  ApiApiSseServerRoute: ApiApiSseServerRoute,
+
+import type { getRouter } from './router.tsx'
+import type { createStart } from '@tanstack/react-start'
+declare module '@tanstack/react-start' {
+  interface Register {
+    ssr: true
+    router: Awaited<ReturnType<typeof getRouter>>
+  }
 }
-export const serverRouteTree = rootServerRouteImport
-  ._addFileChildren(rootServerRouteChildren)
-  ._addFileTypes<FileServerRouteTypes>()
